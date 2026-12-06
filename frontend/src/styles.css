@@ -1,0 +1,111 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #111827;
+  background: #f8fafc;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 430px 1fr;
+  height: 100vh;
+}
+
+.panel {
+  overflow-y: auto;
+  padding: 20px 22px 32px;
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+}
+
+.panel h1 { font-size: 22px; margin: 0 0 6px; }
+.panel h2 { font-size: 15px; margin: 22px 0 8px; }
+.sub { color: #4b5563; margin: 0 0 14px; font-size: 14px; line-height: 1.45; }
+
+.presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.preset {
+  border: 1px solid #d1d5db; background: #f9fafb; border-radius: 999px;
+  padding: 5px 10px; font-size: 12.5px; cursor: pointer;
+}
+.preset:hover { background: #eef2ff; border-color: #a5b4fc; }
+
+.form { display: grid; gap: 12px; }
+.form label, .heatmap-controls label {
+  display: grid; gap: 5px; font-size: 13.5px; font-weight: 600;
+}
+.form input[type='text'], .form input:not([type]), .form input[type='datetime-local'], .form select {
+  padding: 9px 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;
+  font-weight: 400; width: 100%;
+}
+.form input[type='range'], .heatmap-controls input[type='range'] { width: 100%; }
+.hint { font-size: 12px; color: #6b7280; font-weight: 400; line-height: 1.4; }
+
+.primary {
+  background: #2563eb; color: #fff; border: 0; border-radius: 9px;
+  padding: 11px 16px; font-size: 15px; font-weight: 700; cursor: pointer;
+}
+.primary:hover { background: #1d4ed8; }
+.primary:disabled { opacity: 0.6; cursor: wait; }
+.error { color: #b91c1c; font-size: 13.5px; margin: 0; }
+
+.reason {
+  background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px;
+  padding: 10px 12px; font-size: 13.5px; line-height: 1.5; margin: 18px 0 12px;
+}
+
+.routes { display: grid; gap: 10px; }
+.route-card {
+  text-align: left; width: 100%; background: #fff; border: 1.5px solid #e5e7eb;
+  border-radius: 12px; padding: 12px 14px; cursor: pointer; font: inherit;
+}
+.route-card:hover { border-color: #93c5fd; }
+.route-card.selected { border-color: #2563eb; box-shadow: 0 0 0 3px #dbeafe; }
+.route-card-head { display: flex; align-items: center; gap: 8px; }
+.route-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.badge {
+  background: #16a34a; color: #fff; font-size: 11px; font-weight: 700;
+  padding: 2px 8px; border-radius: 999px;
+}
+.route-eta { margin-left: auto; font-size: 12.5px; color: #4b5563; }
+.route-stats { display: flex; gap: 14px; flex-wrap: wrap; margin: 8px 0; font-size: 13px; color: #374151; }
+.risk-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: #f3f4f6; }
+.risk-bar-seg { height: 100%; }
+.risk-miles { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 7px; font-size: 12px; color: #4b5563; }
+.risk-miles i, .legend i {
+  display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px;
+}
+
+.table-wrap { overflow-x: auto; border: 1px solid #e5e7eb; border-radius: 10px; }
+.cp-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.cp-table th, .cp-table td { padding: 7px 8px; text-align: left; border-bottom: 1px solid #f3f4f6; white-space: nowrap; }
+.cp-table th { background: #f9fafb; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #6b7280; }
+.risk-chip {
+  color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+}
+.drivers { color: #6b7280; margin-left: 6px; font-size: 11.5px; }
+
+.heatmap-controls { margin-top: 8px; display: grid; gap: 10px; }
+.toggle { display: flex !important; align-items: center; gap: 8px; }
+.legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #4b5563; }
+
+footer { margin-top: 26px; color: #9ca3af; font-size: 12px; line-height: 1.5; }
+
+.map-wrap { position: relative; }
+.map { position: absolute; inset: 0; }
+
+.pin {
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; color: #fff; font-weight: 800; font-size: 13px;
+  border: 2px solid #fff; box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+}
+.pin-origin { background: #2563eb; }
+.pin-dest { background: #dc2626; }
+.cp-popup { font-size: 13px; line-height: 1.5; }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; grid-template-rows: auto 55vh; height: auto; }
+  .panel { order: 2; }
+  .map-wrap { order: 1; height: 55vh; }
+}
