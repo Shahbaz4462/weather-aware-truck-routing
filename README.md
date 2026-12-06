@@ -4,7 +4,7 @@ A React + Django web app that helps a truck driver choose the safest
 route based on weather, load weight, and travel time. Built for the
 Spotter full-stack assessment.
 
-**Live app:** https://weather-aware-truck-routing.vercel.app
+**Live app:** https://weather-aware-truck-routing-liard-psi.vercel.app
 
 ## What it does
 
